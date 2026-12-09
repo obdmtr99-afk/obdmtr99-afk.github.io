@@ -1,134 +1,477 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>وطن — توصيل وتسوق</title>
-  <meta name="description" content="تطبيق وطن — خدمات التوصيل والتسوق في العراق" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>وطن — توصيل وتسوق في العراق</title>
+  <meta name="description" content="تطبيق وطن — خدمات التوصيل والتسوق وتاكسي في العراق. مطاعم، متاجر، بقالة، إلكترونيات، صيدليات."/>
+  <meta name="keywords" content="وطن, تطبيق وطن, توصيل العراق, مطاعم, تسوق, تاكسي, delivery iraq"/>
+  <meta property="og:title" content="وطن — توصيل وتسوق في العراق"/>
+  <meta property="og:description" content="حمّل تطبيق وطن واستمتع بخدمات التوصيل والتسوق"/>
+  <meta property="og:image" content="https://obdmtr99-afk.github.io/logo.png"/>
+  <meta property="og:url" content="https://obdmtr99-afk.github.io"/>
+  <link rel="icon" href="logo.png" type="image/png"/>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background: #0a0a0a;
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    :root {
+      --green:      #007A3D;
+      --green-dark: #005c2e;
+      --green-light:#00a854;
+      --bg:         #0d0d0d;
+      --bg2:        #141414;
+      --bg3:        #1a1a1a;
+      --border:     #242424;
+      --text:       #f0f0f0;
+      --muted:      #888;
     }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
 
-    .container {
-      text-align: center;
-      padding: 40px 20px;
-      max-width: 500px;
+    /* ── NAV ── */
+    nav{
+      position:fixed;top:0;width:100%;z-index:100;
+      background:rgba(13,13,13,0.92);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      padding:0 24px;
+      display:flex;align-items:center;justify-content:space-between;
+      height:64px;
     }
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .nav-logo img{width:36px;height:36px;border-radius:9px;}
+    .nav-logo span{font-size:1.2rem;font-weight:800;color:var(--text);}
+    .nav-links{display:flex;gap:28px;list-style:none;}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;transition:color .2s;}
+    .nav-links a:hover{color:var(--green-light);}
+    .nav-btn{
+      background:var(--green);color:#fff;
+      text-decoration:none;padding:9px 20px;
+      border-radius:10px;font-size:0.85rem;font-weight:700;
+      transition:background .2s;
+    }
+    .nav-btn:hover{background:var(--green-light);}
+    @media(max-width:640px){.nav-links{display:none;}}
 
-    .logo {
-      width: 110px;
-      height: 110px;
-      background: linear-gradient(135deg, #007A3D, #00b35a);
-      border-radius: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 28px;
-      font-size: 52px;
-      box-shadow: 0 8px 32px rgba(0,122,61,0.4);
+    /* ── HERO ── */
+    .hero{
+      min-height:100vh;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      text-align:center;
+      padding:100px 24px 60px;
+      background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,122,61,0.18) 0%, transparent 70%);
     }
+    .hero-logo{
+      width:110px;height:110px;
+      border-radius:28px;
+      margin-bottom:28px;
+      box-shadow:0 0 60px rgba(0,122,61,0.4);
+      animation:floatY 3s ease-in-out infinite;
+    }
+    @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+    .hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;margin-bottom:16px;letter-spacing:-1px;}
+    .hero h1 span{color:var(--green-light);}
+    .hero p{color:var(--muted);font-size:clamp(1rem,2.5vw,1.2rem);max-width:520px;margin-bottom:36px;}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--green);color:#fff;
+      text-decoration:none;padding:15px 32px;
+      border-radius:14px;font-size:1rem;font-weight:700;
+      box-shadow:0 4px 24px rgba(0,122,61,0.4);
+      transition:all .2s;
+    }
+    .btn-primary:hover{background:var(--green-light);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,122,61,0.5);}
+    .btn-secondary{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--bg3);color:var(--text);
+      border:1px solid var(--border);
+      text-decoration:none;padding:15px 32px;
+      border-radius:14px;font-size:1rem;font-weight:600;
+      transition:all .2s;
+    }
+    .btn-secondary:hover{border-color:var(--green);color:var(--green-light);}
 
-    h1 {
-      font-size: 2.4rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      letter-spacing: -0.5px;
+    .hero-stats{
+      display:flex;gap:40px;margin-top:60px;flex-wrap:wrap;justify-content:center;
     }
+    .stat{text-align:center;}
+    .stat-num{font-size:2rem;font-weight:900;color:var(--green-light);}
+    .stat-label{color:var(--muted);font-size:0.85rem;margin-top:4px;}
 
-    .tagline {
-      color: #aaa;
-      font-size: 1.05rem;
-      margin-bottom: 36px;
-      line-height: 1.6;
+    /* ── SECTION BASE ── */
+    section{padding:80px 24px;}
+    .section-inner{max-width:1100px;margin:0 auto;}
+    .section-tag{
+      display:inline-block;
+      background:rgba(0,122,61,0.15);
+      color:var(--green-light);
+      border:1px solid rgba(0,122,61,0.3);
+      padding:5px 14px;border-radius:20px;
+      font-size:0.8rem;font-weight:700;
+      margin-bottom:14px;letter-spacing:.5px;
     }
+    h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:12px;}
+    .sub{color:var(--muted);font-size:1rem;max-width:540px;margin-bottom:48px;}
 
-    .btn {
-      display: inline-block;
-      background: linear-gradient(135deg, #007A3D, #00b35a);
-      color: #fff;
-      text-decoration: none;
-      padding: 16px 36px;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 700;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(0,122,61,0.35);
+    /* ── SERVICES GRID ── */
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
     }
+    .service-card{
+      background:var(--bg2);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:28px 24px;
+      transition:all .25s;
+      cursor:default;
+    }
+    .service-card:hover{
+      border-color:var(--green);
+      transform:translateY(-4px);
+      box-shadow:0 12px 40px rgba(0,122,61,0.15);
+    }
+    .service-icon{
+      width:52px;height:52px;
+      background:rgba(0,122,61,0.12);
+      border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.6rem;margin-bottom:16px;
+    }
+    .service-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px;}
+    .service-card p{color:var(--muted);font-size:0.88rem;line-height:1.6;}
 
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(0,122,61,0.5);
+    /* ── HOW IT WORKS ── */
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:24px;
     }
+    .step{text-align:center;padding:28px 20px;}
+    .step-num{
+      width:48px;height:48px;
+      background:var(--green);
+      border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.2rem;font-weight:900;
+      margin:0 auto 16px;
+    }
+    .step h3{font-size:1rem;font-weight:700;margin-bottom:8px;}
+    .step p{color:var(--muted);font-size:0.88rem;}
 
-    .badges {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      margin-top: 28px;
-      flex-wrap: wrap;
+    /* ── FEATURES ── */
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
     }
+    .feature{
+      background:var(--bg2);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:24px;
+      display:flex;gap:16px;align-items:flex-start;
+    }
+    .feature-icon{
+      font-size:1.8rem;
+      flex-shrink:0;
+      width:44px;height:44px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .feature h4{font-size:1rem;font-weight:700;margin-bottom:6px;}
+    .feature p{color:var(--muted);font-size:0.85rem;}
 
-    .badge {
-      background: #1a1a1a;
-      border: 1px solid #2a2a2a;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 0.85rem;
-      color: #ccc;
+    /* ── CTA ── */
+    .cta-section{
+      background:linear-gradient(135deg,rgba(0,122,61,0.2),rgba(0,168,84,0.1));
+      border:1px solid rgba(0,122,61,0.3);
+      border-radius:28px;
+      padding:60px 40px;
+      text-align:center;
+      max-width:1100px;
+      margin:0 auto;
     }
+    .cta-section h2{margin-bottom:12px;}
+    .cta-section p{color:var(--muted);margin-bottom:32px;}
 
-    .badge span {
-      color: #00b35a;
-      font-weight: 700;
+    /* ── FOOTER ── */
+    footer{
+      background:var(--bg2);
+      border-top:1px solid var(--border);
+      padding:48px 24px 24px;
     }
+    .footer-inner{
+      max-width:1100px;margin:0 auto;
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:40px;padding-bottom:32px;
+      border-bottom:1px solid var(--border);
+    }
+    .footer-brand img{width:44px;height:44px;border-radius:12px;margin-bottom:12px;}
+    .footer-brand p{color:var(--muted);font-size:0.85rem;margin-top:8px;line-height:1.6;}
+    .footer-col h4{font-size:0.9rem;font-weight:700;margin-bottom:16px;color:var(--text);}
+    .footer-col ul{list-style:none;}
+    .footer-col ul li{margin-bottom:10px;}
+    .footer-col ul li a{color:var(--muted);text-decoration:none;font-size:0.85rem;transition:color .2s;}
+    .footer-col ul li a:hover{color:var(--green-light);}
+    .footer-bottom{
+      max-width:1100px;margin:0 auto;
+      padding-top:24px;
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:12px;
+    }
+    .footer-bottom p{color:var(--muted);font-size:0.8rem;}
+    .footer-bottom a{color:var(--green-light);text-decoration:none;}
 
-    footer {
-      margin-top: 48px;
-      color: #555;
-      font-size: 0.8rem;
-    }
-
-    footer a {
-      color: #007A3D;
-      text-decoration: none;
-    }
+    /* ── DIVIDER ── */
+    .divider{height:1px;background:var(--border);margin:0 auto;max-width:1100px;}
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo">🏠</div>
-    <h1>وطن</h1>
-    <p class="tagline">
-      خدمات التوصيل والتسوق في العراق<br/>
-      توصيل سريع · مطاعم · متاجر · تاكسي
-    </p>
-    <a
-      class="btn"
-      href="https://play.google.com/store/apps/details?id=com.orhan.watan"
-      target="_blank"
-      rel="noopener"
-    >
-      حمّل التطبيق من Google Play
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="/">
+    <img src="logo.png" alt="وطن"/>
+    <span>وطن</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#how">كيف يعمل</a></li>
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="privacy.html">الخصوصية</a></li>
+    <li><a href="contact.html">تواصل معنا</a></li>
+  </ul>
+  <a class="nav-btn" href="https://play.google.com/store/apps/details?id=com.orhan.watan" target="_blank" rel="noopener">
+    حمّل التطبيق
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-logo" src="logo.png" alt="وطن"/>
+  <h1>كل شيء تحتاجه<br/><span>في تطبيق واحد</span></h1>
+  <p>خدمات التوصيل والتسوق وتاكسي في العراق — سريع، موثوق، بين يديك</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.orhan.watan" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.21-.19l11.69-6.75-2.6-2.6L3.18 23.76zm16.3-13.09L16.6 8.9 2.44.52A2 2 0 0 0 .5 2.4v19.2a2 2 0 0 0 1.94 1.88l13.52-8.19 3.52-2.03zM20.6 10.3l-2.14-1.24-2.68 2.69 2.68 2.68 2.17-1.25a2 2 0 0 0 0-3.47v.59z"/></svg>
+      Google Play
     </a>
-    <div class="badges">
-      <div class="badge">📦 توصيل <span>سريع</span></div>
-      <div class="badge">🍔 مطاعم <span>متعددة</span></div>
-      <div class="badge">🛒 تسوق <span>أونلاين</span></div>
-      <div class="badge">🚕 تاكسي <span>فوري</span></div>
+    <a class="btn-secondary" href="#services">تعرّف على الخدمات ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">+10K</div>
+      <div class="stat-label">مستخدم نشط</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">+500</div>
+      <div class="stat-label">متجر ومطعم</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.8★</div>
+      <div class="stat-label">تقييم المستخدمين</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">خدمة مستمرة</div>
     </div>
   </div>
-  <footer>
-    <p>© 2025 وطن · <a href="/app-ads.txt">app-ads.txt</a></p>
-  </footer>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag">خدماتنا</div>
+    <h2>كل ما تحتاجه في مكان واحد</h2>
+    <p class="sub">من الطعام إلى التنقل — وطن يوفّر لك كل شيء بضغطة زر</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🍔</div>
+        <h3>مطاعم وأكل</h3>
+        <p>اطلب من أفضل المطاعم والمحلات وصلك في أسرع وقت</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>بقالة وسوبرماركت</h3>
+        <p>احتياجاتك اليومية من البقالة والسوبرماركت بتوصيل سريع</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👗</div>
+        <h3>أزياء وملابس</h3>
+        <p>تسوّق أحدث الأزياء والملابس من متاجر متعددة</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>إلكترونيات</h3>
+        <p>أجهزة إلكترونية وملحقاتها بأسعار تنافسية وتوصيل آمن</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💊</div>
+        <h3>صيدليات وصحة</h3>
+        <p>أدويتك ومستلزماتك الصحية توصل لباب بيتك</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚕</div>
+        <h3>تاكسي وطن</h3>
+        <p>احجز رحلتك بسهولة وتنقّل براحة وأمان مع سائقين معتمدين</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>عقارات وطن</h3>
+        <p>ابحث عن شقتك أو منزلك من خلال منصة العقارات المتكاملة</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>توصيل طرود</h3>
+        <p>أرسل طرودك وهداياك لأي مكان بأمان وسرعة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-tag">كيف يعمل</div>
+    <h2>ثلاث خطوات وخلاص</h2>
+    <p class="sub">بسيط وسريع — ما راح يأخذ منك دقيقتين</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>حمّل التطبيق</h3>
+        <p>حمّل وطن من Google Play وسجّل حسابك في ثوانٍ</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>اختر ما تريد</h3>
+        <p>تصفّح المطاعم والمتاجر واختر ما يناسبك</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>استلم طلبك</h3>
+        <p>ادفع بالكاش أو المحفظة وانتظر التوصيل لبابك</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-tag">مميزات وطن</div>
+    <h2>لماذا تختار وطن؟</h2>
+    <p class="sub">بنيناه بعناية ليكون الخيار الأفضل لك</p>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <h4>توصيل سريع</h4>
+          <p>مندوبون معتمدون يوصلون طلبك في أقصر وقت ممكن</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <div>
+          <h4>دفع آمن</h4>
+          <p>محفظة رقمية مشفّرة ودفع نقدي عند الاستلام</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎯</div>
+        <div>
+          <h4>نقاط ولاء</h4>
+          <p>اكسب نقاطاً مع كل طلب واستبدلها برصيد في محفظتك</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📍</div>
+        <div>
+          <h4>تتبع مباشر</h4>
+          <p>تابع مندوبك على الخريطة لحظة بلحظة حتى وصول طلبك</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌙</div>
+        <div>
+          <h4>متاح 24 ساعة</h4>
+          <p>خدماتنا متوفرة على مدار الساعة طوال أيام الأسبوع</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎁</div>
+        <div>
+          <h4>عروض وكوبونات</h4>
+          <p>خصومات حصرية وكوبونات توفير على أفضل المطاعم والمتاجر</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="section-inner">
+    <div class="cta-section">
+      <div class="section-tag">ابدأ الآن</div>
+      <h2>حمّل وطن مجاناً</h2>
+      <p>انضم لآلاف المستخدمين واستمتع بأفضل تجربة توصيل في العراق</p>
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.orhan.watan" target="_blank" rel="noopener" style="display:inline-flex;margin:0 auto;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 0 0 2.21-.19l11.69-6.75-2.6-2.6L3.18 23.76zm16.3-13.09L16.6 8.9 2.44.52A2 2 0 0 0 .5 2.4v19.2a2 2 0 0 0 1.94 1.88l13.52-8.19 3.52-2.03zM20.6 10.3l-2.14-1.24-2.68 2.69 2.68 2.68 2.17-1.25a2 2 0 0 0 0-3.47v.59z"/></svg>
+        تحميل من Google Play
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logo.png" alt="وطن"/>
+      <div style="font-size:1.1rem;font-weight:800;margin-top:4px;">وطن</div>
+      <p>منصة التوصيل والتسوق الأولى في العراق — نوصّل السعادة لبيتك</p>
+    </div>
+    <div class="footer-col">
+      <h4>الخدمات</h4>
+      <ul>
+        <li><a href="#services">مطاعم وأكل</a></li>
+        <li><a href="#services">بقالة وسوبرماركت</a></li>
+        <li><a href="#services">أزياء وملابس</a></li>
+        <li><a href="#services">إلكترونيات</a></li>
+        <li><a href="#services">تاكسي وطن</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الشركة</h4>
+      <ul>
+        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        <li><a href="terms.html">شروط الاستخدام</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+        <li><a href="app-ads.txt">app-ads.txt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>حمّل التطبيق</h4>
+      <ul>
+        <li><a href="https://play.google.com/store/apps/details?id=com.orhan.watan" target="_blank" rel="noopener">Google Play</a></li>
+      </ul>
+      <div style="margin-top:16px;">
+        <div style="color:var(--muted);font-size:0.8rem;">Publisher ID</div>
+        <div style="color:var(--green-light);font-size:0.8rem;font-family:monospace;margin-top:4px;">pub-9689746510749524</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 وطن — ORHAN JAWDAT MOHAMMED. جميع الحقوق محفوظة.</p>
+    <p><a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="contact.html">تواصل</a></p>
+  </div>
+</footer>
+
 </body>
 </html>

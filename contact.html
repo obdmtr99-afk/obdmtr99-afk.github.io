@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تواصل معنا — وطن</title>
+  <link rel="icon" href="logo.png" type="image/png"/>
+  <style>
+    :root{--green:#007A3D;--green-light:#00a854;--bg:#0d0d0d;--bg2:#141414;--bg3:#1a1a1a;--border:#242424;--text:#f0f0f0;--muted:#888;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
+    nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(13,13,13,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .nav-logo img{width:36px;height:36px;border-radius:9px;}
+    .nav-logo span{font-size:1.2rem;font-weight:800;color:var(--text);}
+    .nav-btn{background:var(--green);color:#fff;text-decoration:none;padding:9px 20px;border-radius:10px;font-size:0.85rem;font-weight:700;}
+    .page{max-width:900px;margin:0 auto;padding:100px 24px 80px;}
+    .page-tag{display:inline-block;background:rgba(0,122,61,0.15);color:var(--green-light);border:1px solid rgba(0,122,61,0.3);padding:5px 14px;border-radius:20px;font-size:0.8rem;font-weight:700;margin-bottom:16px;}
+    h1{font-size:2.2rem;font-weight:900;margin-bottom:12px;}
+    .sub{color:var(--muted);margin-bottom:48px;}
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:48px;}
+    .contact-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:28px 24px;text-align:center;transition:all .25s;}
+    .contact-card:hover{border-color:var(--green);transform:translateY(-3px);}
+    .contact-card .icon{font-size:2rem;margin-bottom:14px;}
+    .contact-card h3{font-size:1rem;font-weight:700;margin-bottom:8px;}
+    .contact-card p{color:var(--muted);font-size:0.85rem;margin-bottom:16px;}
+    .contact-card a{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:10px 24px;border-radius:10px;font-size:0.85rem;font-weight:700;transition:background .2s;}
+    .contact-card a:hover{background:var(--green-light);}
+    .info-section{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:32px;}
+    .info-section h2{font-size:1.3rem;font-weight:800;margin-bottom:24px;color:var(--green-light);}
+    .info-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+    .info-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+    .info-icon{font-size:1.3rem;width:36px;flex-shrink:0;margin-top:2px;}
+    .info-label{font-size:0.8rem;color:var(--muted);margin-bottom:4px;}
+    .info-value{font-size:0.95rem;color:var(--text);}
+    .info-value a{color:var(--green-light);text-decoration:none;}
+    footer{background:var(--bg2);border-top:1px solid var(--border);padding:24px;text-align:center;}
+    footer p{color:var(--muted);font-size:0.8rem;}
+    footer a{color:var(--green-light);text-decoration:none;}
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/">
+    <img src="logo.png" alt="وطن"/>
+    <span>وطن</span>
+  </a>
+  <a class="nav-btn" href="https://play.google.com/store/apps/details?id=com.orhan.watan" target="_blank" rel="noopener">حمّل التطبيق</a>
+</nav>
+
+<div class="page">
+  <div class="page-tag">تواصل معنا</div>
+  <h1>نحن هنا لمساعدتك</h1>
+  <p class="sub">فريق وطن مستعد للإجابة على استفساراتك في أسرع وقت</p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">💬</div>
+      <h3>واتساب</h3>
+      <p>تحدّث مع فريق الدعم مباشرة عبر واتساب</p>
+      <a href="https://wa.me/9647700000000" target="_blank" rel="noopener">تواصل الآن</a>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📱</div>
+      <h3>داخل التطبيق</h3>
+      <p>أرسل طلب دعم من داخل تطبيق وطن مباشرة</p>
+      <a href="https://play.google.com/store/apps/details?id=com.orhan.watan" target="_blank" rel="noopener">فتح التطبيق</a>
+    </div>
+    <div class="contact-card">
+      <div class="icon">⭐</div>
+      <h3>قيّم التطبيق</h3>
+      <p>رأيك يهمنا — ساعدنا نتطور بتقييمك على المتجر</p>
+      <a href="https://play.google.com/store/apps/details?id=com.orhan.watan" target="_blank" rel="noopener">تقييم الآن</a>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>معلومات المطوّر</h2>
+    <div class="info-row">
+      <div class="info-icon">👤</div>
+      <div>
+        <div class="info-label">المطوّر</div>
+        <div class="info-value">ORHAN JAWDAT MOHAMMED</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">العنوان</div>
+        <div class="info-value">LALAPAŞA MAH. 1. HACI ÖMER SK. NO: 10 / 1<br/>Yakutiye, Erzurum 25100 — تركيا</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">📱</div>
+      <div>
+        <div class="info-label">التطبيق على Google Play</div>
+        <div class="info-value"><a href="https://play.google.com/store/apps/details?id=com.orhan.watan" target="_blank" rel="noopener">com.orhan.watan</a></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">🌐</div>
+      <div>
+        <div class="info-label">الموقع الرسمي</div>
+        <div class="info-value"><a href="https://obdmtr99-afk.github.io" target="_blank">obdmtr99-afk.github.io</a></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">📢</div>
+      <div>
+        <div class="info-label">AdMob Publisher ID</div>
+        <div class="info-value" style="font-family:monospace;">pub-9689746510749524</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 وطن · <a href="/">الرئيسية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></p>
+</footer>
+</body>
+</html>
